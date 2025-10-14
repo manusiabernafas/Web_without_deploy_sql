@@ -1,0 +1,88 @@
+
+
+/* Animasi untuk elemen interaktif */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.product-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.cta-button {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Style Awspedia */
+.logo h1 {
+    position: relative;
+}
+
+.logo h1::after {
+    content: "™";
+    font-size: 12px;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+.buy-button, .cta-button, .submit-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.buy-button::before, .cta-button::before, .submit-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.buy-button:hover::before, .cta-button:hover::before, .submit-button:hover::before {
+    left: 100%;
+}
+
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+/* Style kontak info */
+.contact-info li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.contact-info li:last-child {
+    border-bottom: none;
+}
+
+/* Media sosial khusus */
+.social-contact {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #1a2a6c;
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background: #2a4d8e;
+    transform: translateY(-3px);
+}
