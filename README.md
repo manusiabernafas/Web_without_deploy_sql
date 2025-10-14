@@ -1,5 +1,5 @@
 # Web_without_deploy_sql
-Website ini menampilkan etalase produk dengan desain minimalis. Tidak ada fitur belanja (seperti keranjang atau checkout), tapi sangat cocok untuk menampilkan daftar produk seperti katalog offline. Bisa dibuka langsung di browser tanpa internet.
+Website ini menampilkan etalase produk dengan desain minimalis. Tidak ada fitur belanja Cuma Ada Produk, Visi Misi, Informasi Kontak Dan Form pesanan, tapi sangat cocok untuk menampilkan daftar produk seperti katalog, Dan Background Masih 1 agar Memudahkan Kalian Recode 
 
 
 ✅ Fitur
