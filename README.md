@@ -10,6 +10,6 @@ Desain bersih dan responsif
 
 Navigasi sederhana
 
-Dibuat hanya dengan 1 file .html
+Dibuat hanya dengan 2 file .html Sama  .css
 
 Tidak butuh database atau hosting
