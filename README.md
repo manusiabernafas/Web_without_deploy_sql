@@ -5,7 +5,11 @@ Website ini menampilkan etalase produk dengan desain minimalis. Tidak ada fitur 
 ✅ Fitur
 
 Etalase produk dengan gambar, nama, harga
+
 Desain bersih dan responsif
+
 Navigasi sederhana
+
 Dibuat hanya dengan 1 file .html
+
 Tidak butuh database atau hosting
