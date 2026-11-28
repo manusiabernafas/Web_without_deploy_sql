@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awspedia - Aplikasi Berkualitas untuk Produktivitas Anda</title>
+    
+    <!-- CSS External -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CSS Internal -->
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c 0%, #2a4d8e 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://i.pinimg.com/736x/8c/e3/c5/8ce3c52b38346bbd738b333b5a7af640.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .cta-button:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #1a2a6c, #2a4d8e);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 180px;
+            background-color: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #1a2a6c;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .product-content p {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .product-features {
+            margin: 15px 0;
+        }
+        
+        .product-features li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+            list-style-type: none;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+        
+        .buy-button {
+            display: block;
+            text-align: center;
+            background: linear-gradient(to right, #1a2a6c, #2a4d8e);
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .buy-button:hover {
+            background: linear-gradient(to right, #152258, #23437c);
+            box-shadow: 0 5px 15px rgba(26, 42, 108, 0.4);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .about-image {
+            background-color: #eef2f7;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: #2a4d8e;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .contact-info ul {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info li i {
+            margin-right: 10px;
+            color: #1a2a6c;
+            font-size: 18px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1a2a6c;
+            box-shadow: 0 0 0 2px rgba(26, 42, 108, 0.2);
+            outline: none;
+        }
+        
+        .submit-button {
+            background: linear-gradient(to right, #1a2a6c, #2a4d8e);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            background: linear-gradient(to right, #152258, #23437c);
+            box-shadow: 0 5px 15px rgba(26, 42, 108, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, #1a2a6c, #2a4d8e);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1 style="color: #ffffff; font-family: 'Arial Rounded MT Bold', sans-serif;">Awspedia</h1>
+                    <p style="font-style: italic;">Solusi aplikasi terbaik untuk kebutuhan digital Anda</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#beranda" style="font-weight: bold;">Beranda</a></li>
+                        <li><a href="#produk" style="font-weight: bold;">Produk</a></li>
+                        <li><a href="#tentang" style="font-weight: bold;">Tentang Kami</a></li>
+                        <li><a href="#kontak" style="font-weight: bold;">Kontak</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="container">
+            <h2 style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7); color: #ffffff;">Tingkatkan Produktivitas dengan Aplikasi Premium</h2>
+            <p style="font-size: 20px; line-height: 1.8; color: #f0f0f0;">Kami menyediakan aplikasi premium berkualitas tinggi dengan harga terjangkau untuk meningkatkan produktivitas dan pengalaman digital Anda.</p>
+            <a href="#produk" class="cta-button" style="background-color: #ff6b6b; border: 2px solid #ffffff;">Jelajahi Produk</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produk">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #1a2a6c;">Produk Unggulan Kami</h2>
+                <p>Pilih dari koleksi aplikasi premium terbaik kami yang dirancang untuk memenuhi kebutuhan digital Anda</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" style="border: 1px solid #e0e0e0;">
+                    <div class="product-image" style="background: linear-gradient(135deg, #1a2a6c, #2a4d8e);">
+                        <i style="color: white;">📊</i>
+                    </div>
+                    <div class="product-content">
+                        <h3 style="color: #1a2a6c;">OfficePro Suite 2023</h3>
+                        <p>Paket aplikasi perkantoran lengkap untuk produktivitas maksimal</p>
+                        
+                        <ul class="product-features">
+                            <li>Word processor dengan template profesional</li>
+                            <li>Spreadsheet dengan analisis data canggih</li>
+                            <li>Presentation tool dengan animasi menarik</li>
+                            <li>Kompatibel dengan semua format file</li>
+                        </ul>
+                        
+                        <div class="product-price" style="color: #1a2a6c;">Rp 299.000</div>
+                        <a href="#kontak" class="buy-button" style="background: linear-gradient(to right, #1a2a6c, #2a4d8e);">Beli Sekarang</a>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card" style="border: 1px solid #e0e0e0;">
+                    <div class="product-image" style="background: linear-gradient(135deg, #1a2a6c, #2a4d8e);">
+                        <i style="color: white;">🎨</i>
+                    </div>
+                    <div class="product-content">
+                        <h3 style="color: #1a2a6c;">DesignMaster Pro</h3>
+                        <p>Aplikasi desain grafis untuk profesional dan pemula</p>
+                        
+                        <ul class="product-features">
+                            <li>Tools desain vektor yang lengkap</li>
+                            <li>Editing foto dengan AI enhancement</li>
+                            <li>Template desain siap pakai</li>
+                            <li>Ekspor ke berbagai format</li>
+                        </ul>
+                        
+                        <div class="product-price" style="color: #1a2a6c;">Rp 449.000</div>
+                        <a href="#kontak" class="buy-button" style="background: linear-gradient(to right, #1a2a6c, #2a4d8e);">Beli Sekarang</a>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card" style="border: 1px solid #e0e0e0;">
+                    <div class="product-image" style="background: linear-gradient(135deg, #1a2a6c, #2a4d8e);">
+                        <i style="color: white;">🎬</i>
+                    </div>
+                    <div class="product-content">
+                        <h3 style="color: #1a2a6c;">VideoStudio Ultimate</h3>
+                        <p>Software editing video dengan efek profesional</p>
+                        
+                        <ul class="product-features">
+                            <li>Timeline editing multi-track</li>
+                            <li>Efek dan transisi cinematic</li>
+                            <li>Color grading profesional</li>
+                            <li>Stabilisasi video otomatis</li>
+                        </ul>
+                        
+                        <div class="product-price" style="color: #1a2a6c;">Rp 599.000</div>
+                        <a href="#kontak" class="buy-button" style="background: linear-gradient(to right, #1a2a6c, #2a4d8e);">Beli Sekarang</a>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card" style="border: 1px solid #e0e0e0;">
+                    <div class="product-image" style="background: linear-gradient(135deg, #1a2a6c, #2a4d8e);">
+                        <i style="color: white;">🛡️</i>
+                    </div>
+                    <div class="product-content">
+                        <h3 style="color: #1a2a6c;">SecurityShield Plus</h3>
+                        <p>Perlindungan komprehensif untuk perangkat Anda</p>
+                        
+                        <ul class="product-features">
+                            <li>Antivirus dengan deteksi real-time</li>
+                            <li>Firewall canggih</li>
+                            <li>Anti-ransomware</li>
+                            <li>VPN included</li>
+                        </ul>
+                        
+                        <div class="product-price" style="color: #1a2a6c;">Rp 199.000/tahun</div>
+                        <a href="#kontak" class="buy-button" style="background: linear-gradient(to right, #1a2a6c, #2a4d8e);">Beli Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" style="background-color: #f1f3f4;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #1a2a6c;">Tentang Awspedia</h2>
+                <p>Kenali lebih dalam tentang visi, misi, dan nilai-nilai yang kami pegang teguh</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 style="color: #1a2a6c;">Visi Kami</h3>
+                    <p>Menjadi platform terdepan dalam distribusi aplikasi premium yang dapat diakses oleh semua kalangan.</p>
+                    
+                    <h3 style="color: #1a2a6c;">Misi Kami</h3>
+                    <p>Awspedia didirikan pada tahun 2020 dengan misi menyediakan akses mudah ke aplikasi premium berkualitas dengan harga terjangkau.</p>
+                    
+                    <ul class="product-features">
+                        <li>Menyediakan aplikasi original dengan lisensi resmi</li>
+                        <li>Memberikan harga kompetitif tanpa mengorbankan kualitas</li>
+                        <li>Memberikan layanan purna jual yang terpercaya</li>
+                        <li>Mendukung pengembang aplikasi lokal dan internasional</li>
+                    </ul>
+                </div>
+                
+                <div class="about-image" style="background: linear-gradient(135deg, #1a2a6c, #2a4d8e);">
+                    <i style="color: white;">🚀</i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #1a2a6c;">Hubungi Kami</h2>
+                <p>Untuk pembelian atau informasi lebih lanjut, silakan hubungi kami melalui form berikut</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 style="color: #1a2a6c;">Informasi Kontak</h3>
+                    <ul>
+                        <li><i>📧</i> Email: awshopxalchemist@gmail.com</li>
+                        <li><i>📞</i> Tiktok: awshopxyx</li>
+                        <li><i>💬</i> WhatsApp: 0819-3788-9310</li>
+                        <li><i>📍</i> Alamat: Jl. Romli tamim no.12 Sumbermulyo jogoroto, Jombang</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 30px; color: #1a2a6c;">Mengapa Memilih Kami?</h3>
+                    <ul class="product-features">
+                        <li>Aplikasi original dengan lisensi resmi</li>
+                        <li>Harga lebih terjangkau dari harga resmi</li>
+                        <li>Garansi dan dukungan teknis</li>
+                        <li>Update berkala gratis</li>
+                        <li>Pembayaran mudah dan aman</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="color: #1a2a6c;">Form Pemesanan</h3>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="nama" style="color: #1a2a6c;">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" required style="border: 1px solid #ddd; padding: 12px;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" style="color: #1a2a6c;">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telepon" style="color: #1a2a6c;">Nomor Telepon</label>
+                            <input type="tel" id="telepon" name="telepon" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="produk" style="color: #1a2a6c;">Produk yang Diminati</label>
+                            <select id="produk" name="produk" required>
+                                <option value="">Pilih Produk</option>
+                                <option value="OfficePro Suite 2023">OfficePro Suite 2023</option>
+                                <option value="DesignMaster Pro">DesignMaster Pro</option>
+                                <option value="VideoStudio Ultimate">VideoStudio Ultimate</option>
+                                <option value="SecurityShield Plus">SecurityShield Plus</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pesan" style="color: #1a2a6c;">Pesan Tambahan</label>
+                            <textarea id="pesan" name="pesan" rows="4"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-button" style="background: linear-gradient(to right, #1a2a6c, #2a4d8e);">Kirim Pesanan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Awspedia</h3>
+                    <p style="color: #bdc3c7; margin-bottom: 20px;">Solusi aplikasi terbaik untuk kebutuhan digital Anda dengan kualitas premium dan harga terjangkau.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Produk Kami</h3>
+                    <ul>
+                        <li><a href="#produk">OfficePro Suite</a></li>
+                        <li><a href="#produk">DesignMaster Pro</a></li>
+                        <li><a href="#produk">VideoStudio Ultimate</a></li>
+                        <li><a href="#produk">SecurityShield Plus</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Link Cepat</h3>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#produk">Produk</a></li>
+                        <li><a href="#tentang">Tentang Kami</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <ul>
+                        <li>Email: awshopxalchemist@gmail.com</li>
+                        <li>Tiktok: awshopxyx</li>
+                        <li>WhatsApp: 0819-3788-9310</li>
+                        <li>Alamat: Jombang, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Awspedia. Semua hak dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
